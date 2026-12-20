@@ -10,8 +10,8 @@
       content="经纶漫游：基于公开照片、导览牌与开放地图数据的北京市陈经纶中学本部 3D 校园考据游戏（非官方同人原型）。"
     />
     <title>经纶漫游 · 陈经纶中学本部 3D 校园考据计划</title>
-    <script type="module" crossorigin src="./assets/index-CB0tDogz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-DQOsUS8C.css">
+    <script type="module" crossorigin src="./assets/index-CgJsmssH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-DbK9veHj.css">
   </head>
   <body>
     <div id="app">
@@ -47,43 +47,48 @@
           </h1>
 
           <p class="start-lede">
-            从一张南门导览牌出发，把公开照片、地图轮廓与屋顶线索拼成一座可以走进去的校园。
-            找齐四道校门、以校训命名的四栋楼，以及中庭里那些只出现在照片边角的细节；
-            现在还能进楼看看 7 个由公开室内影像支持的局部示意空间。
+            想看清真实的校园，先打开「实景照片导览」：29 张公开原片，全屏细看、按站浏览。
+            想自己走走，再进入「3D 沙盘」——那是用公开资料拼起的低多边形示意模型，不是写实渲染。
+            找齐四道校门、以校训命名的四栋楼与中庭细节，还可以按 P 随时回到真实照片。
           </p>
 
           <div class="start-chips" aria-label="项目概览">
-            <span><b>29</b> 张核心影像</span>
-            <span><b>7</b> 个示意室内空间</span>
-            <span><b>4</b> 道真实校门</span>
+            <span><b>29</b> 张真实照片</span>
+            <span><b>20</b> 站实景导览</span>
             <span><b>15</b> 枚经纶印记</span>
+            <span><b>7</b> 个示意室内</span>
             <span><b>0</b> 句“完全还原”的保证</span>
           </div>
 
           <div class="start-actions">
-            <button id="startBtn" class="btn btn-primary btn-large" type="button">
-              <span id="startBtnText">开始入学</span>
+            <button id="startPhotoBtn" class="btn btn-primary btn-large" type="button">
+              <span>先看实景照片</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </button>
-            <button id="methodBtn" class="btn btn-outline btn-large" type="button">先看还原说明</button>
+            <button id="startBtn" class="btn btn-outline btn-large" type="button">
+              <span id="startBtnText">进入 3D 沙盘</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
           </div>
           <div class="start-subactions">
             <button id="startHelpBtn" class="link-btn" type="button">操作方式</button>
             <span>·</span>
             <button id="startArchiveBtn" class="link-btn" type="button">影像证据库</button>
             <span>·</span>
+            <button id="methodBtn" class="link-btn" type="button">还原说明</button>
+            <span>·</span>
             <span>建议使用 Chrome / Edge，桌面端体验最佳</span>
           </div>
 
           <p class="start-disclaimer">
-            <b>关于“完全还原”：</b>公开照片只覆盖了校园的一小部分。这版新加了 7 个可进入的<strong>示意室内</strong>
-            （A3 门厅、A2 走廊、南综合楼大厅、校史馆、学术报告厅、悦读空间、游泳馆），依据公开照片与报道制作，
-            并非实测；真实楼栋、楼层与完整室内仍大多未知。这里不是官方地图，也不是测绘成果。
+            <b>先说明：</b>「实景照片导览」看到的都是公开原片，所见即所得；
+            「3D 沙盘」是<strong>低多边形证据示意模型</strong>，不是照片级写实渲染。室内 7 个空间与部分楼栋归属
+            多为推断，其余楼层仍未建模。公开素材不足以支撑任意角度的照片级复原——这里既不是官方地图，也不是测绘成果。
           </p>
 
           <div class="start-credit">
             照片：N509FZ、Libo 94（CC BY-SA）、学校官网、百度百科用户图册、新京报（研究引证） ·
-            轮廓：© OpenStreetMap contributors · 非官方同人原型 v1.1
+            轮廓：© OpenStreetMap contributors · 非官方同人原型 v1.2
           </div>
         </div>
 
@@ -105,7 +110,7 @@
             <div class="seal-mark small" aria-hidden="true">经<br />纶</div>
             <div class="brand-text">
               <strong>经纶漫游</strong>
-              <span>陈经纶中学本部 · 考据重建</span>
+              <span>陈经纶中学本部 · 3D 证据沙盘（非写实）</span>
             </div>
           </div>
 
@@ -121,6 +126,9 @@
           </div>
 
           <nav class="hud-actions" aria-label="功能按钮">
+            <button id="photoBtn" class="chip-btn card photo-chip" type="button" title="打开实景照片导览（P）">
+              <span class="chip-icon">▣</span><span>实景照片</span>
+            </button>
             <button id="moodBtn" class="chip-btn card" type="button" title="切换晴昼 / 暮色（T）">
               <i class="dot sun"></i><span id="moodBtnText">晴昼</span>
             </button>
@@ -162,6 +170,9 @@
           <h2 id="interiorTitle">室内参观点</h2>
           <p id="interiorSubtitle" class="interior-subtitle"></p>
           <p id="interiorNote" class="interior-note"></p>
+          <button id="interiorPhotoBtn" class="interior-photo-btn" type="button">
+            <span aria-hidden="true">▣</span> 看对应的实景照片（不是 3D 渲染）
+          </button>
           <div id="interiorFoot" class="interior-foot">
             <span><kbd>E</kbd> 展签 / 进出</span><span><kbd>F</kbd> 影像册</span><span><kbd>H</kbd> 隐藏界面</span>
           </div>
